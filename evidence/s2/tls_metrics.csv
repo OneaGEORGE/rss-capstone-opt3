@@ -1,0 +1,7 @@
+run,device,version,cipher,readings_sent,readings_received,client_hs_records,server_records,hs_frames,hs_bytes,hs_ms_capture,client_setup_ms,client_tls_hs_ms,ticket_bytes,ticket_frames,msg_frame_median,msg_frames,coalesced_frames,app_record_len_median,ack_bytes_per_msg,acks,teardown_bytes,total_bytes,total_bytes_per_msg,retx,lat_median_ms,lat_p95_ms
+20261216-114022_s2_tls_r1,sensor-A,TLSv1.3,TLS_AES_256_GCM_SHA384,500,500,3,8,10,2724,98.536,94.312,82.675,642,2,205.0,500,0,139.0,66.0,500,132,138961,277.92,0,4.873,8.816
+20261216-114022_s2_tls_r1,sensor-B,TLSv1.3,TLS_AES_256_GCM_SHA384,500,500,3,8,10,2724,113.148,121.36,97.54,642,2,206.0,500,0,140.0,66.0,500,132,139463,278.93,0,4.964,8.304
+20261216-114144_s2_tls_r2,sensor-A,TLSv1.3,TLS_AES_256_GCM_SHA384,500,500,3,8,10,2724,47.214,50.918,30.84,642,2,205.0,500,0,139.0,66.0,500,132,138972,277.94,0,4.973,9.681
+20261216-114144_s2_tls_r2,sensor-B,TLSv1.3,TLS_AES_256_GCM_SHA384,500,500,3,8,10,2724,40.409,43.908,27.097,642,2,206.0,500,0,140.0,66.0,500,132,139465,278.93,0,5.091,8.74
+20261216-114302_s2_tls_r3,sensor-A,TLSv1.3,TLS_AES_256_GCM_SHA384,500,500,3,8,10,2724,25.038,25.688,19.789,642,2,205.0,500,0,139.0,66.0,500,132,138962,277.92,0,3.152,6.273
+20261216-114302_s2_tls_r3,sensor-B,TLSv1.3,TLS_AES_256_GCM_SHA384,500,500,3,8,10,2724,23.268,23.342,15.31,642,2,206.0,500,0,140.0,66.0,500,132,139476,278.95,0,3.25,6.283

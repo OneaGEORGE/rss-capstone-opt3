@@ -1,0 +1,2 @@
+{"device": "sensor-B", "verified": true, "version": "TLSv1.3", "cipher": "TLS_AES_256_GCM_SHA384", "tcp_connect_us": 23819.2, "tls_handshake_us": 97540.387, "total_setup_us": 121359.587, "count": 500, "plaintext_len_min": 115, "plaintext_len_max": 118}
+{"device": "sensor-A", "verified": true, "version": "TLSv1.3", "cipher": "TLS_AES_256_GCM_SHA384", "tcp_connect_us": 11636.998, "tls_handshake_us": 82675.09, "total_setup_us": 94312.088, "count": 500, "plaintext_len_min": 114, "plaintext_len_max": 117}

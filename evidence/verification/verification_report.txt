@@ -1,0 +1,38 @@
+# Phase 6 independent verification, 2026-12-16 (fresh session; strict-grader pass)
+CHECK                                   RESULT    SOURCE
+1 offline unit tests                    PASS      verification/test_offline_phase6.txt (Ran 25, OK)
+2 reproducibility: README Phase 2 run   PASS      runs/20261216-122554_phase2/test_vectors_output.txt (OVERALL: ALL PASS)
+  clean-up after the run                PASS      verification/cleanup_after_phase6.txt (0 processes, 0 interfaces, 0 OVS bridges, 0 temp files)
+3 build_report_tables.py drift          FIXED     see "Fixed" (a); second run: "unchanged"
+4 verify_numbers.py                     PASS      verification/verify_numbers.txt (0 mismatches)
+5 TRACEABILITY.md                       PASS      TRACEABILITY.md (0 FAIL; S1 = NOT DONE)
+6 PDF <= 8 pages before Appendix        PASS      verification/deliverable_checks.txt (pdfinfo + pdftotext)
+  ZIP lists cleanly (python3 -m zipfile)PASS      verification/deliverable_checks.txt
+  no secrets in ZIP / git tree          PASS      verification/deliverable_checks.txt (no keys/, no PRIVATE KEY block,
+                                                  no password/token/api-key assignment, no key hex from keys/)
+  course TLS key not copied             PASS      report cites /opt/rss-session4/state/server.crt only
+7 PDF and ZIP rebuilt                   DONE      tools/build_pdf.sh, python3 -m zipfile -c (evidence/README.md)
+
+Fixed
+(a) REPORT.md section 6 (Problems log) was stale: 3 PROBLEMS.md entries (P5/6 x2, P5/3) were missing,
+    because PROBLEMS.md was edited after the last table build. Rebuilt with tools/build_report_tables.py.
+(b) Vectors block printed the reboot_replay_pre_reboot row twice (once in the table, once in the text
+    lines below it): tools/build_report_tables.py matched "reboot" as a prefix; now "reboot (".
+(c) Table numbering: Table 6 came before Table 5 in section 4.5; captions swapped in build_report_tables.py
+    (TLS measurements = Table 5, HMAC vs TLS = Table 6). No prose cites Table 5 or 6.
+(d) tools/cleanup_proof.sh: OUT can be overridden (OUT=... bash tools/cleanup_proof.sh), so the Phase 6
+    re-check does not overwrite the Phase 5 proof that the report cites.
+(e) New tools: tools/verify_numbers.py (numbers vs cited sources; negative test with 3 injected wrong
+    numbers caught all 3), tools/phase6_checks.py (traceability + deliverable checks).
+Evidence files were not changed; only new files were added under evidence/.
+
+Still open
+- S1 (Wazuh): NOT DONE, no Wazuh on this VM (evidence/env/versions.txt).
+- PDF main body is now 8 pages before the Appendix (was 7), i.e. exactly at the limit: any added text must
+  be offset by a cut.
+- GitHub URL is still GITHUB_URL_PLACEHOLDER (filled in Phase 7).
+- verify_numbers.py limits: 1-digit integers are skipped; a number counts as matched if it appears in any
+  file cited in its subsection (rounding, and us<->ms x1000 allowed); design constants are checked against
+  the source code (DERIVED table in the script).
+- Known from Phase 5: in-Mininet verify median > microbenchmark (both reported); gateway-restart replay
+  tested offline only.

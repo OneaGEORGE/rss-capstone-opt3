@@ -1,0 +1,46 @@
+# 2026-12-16T16:19:41Z  cmd: python3 tests/test_offline.py
+test_restart_with_persisted_state_blocks_replay (__main__.TestGatewayState) ... ok
+test_restart_without_state_allows_replay (__main__.TestGatewayState) ... ok
+test_sender_gateway_roundtrip (__main__.TestLocalhostEndToEnd) ... /home/osboxes/capstone/tests/test_offline.py:223: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9p00h47p/sent.jsonl' mode='r' encoding='UTF-8'>
+  first = bytes.fromhex(json.loads(open(sent).readline())['hex'])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/osboxes/capstone/tests/test_offline.py:230: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9p00h47p/gw.jsonl' mode='r' encoding='UTF-8'>
+  acc = [json.loads(x) for x in open(log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/osboxes/capstone/tests/test_offline.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9p00h47p/rej.jsonl' mode='r' encoding='UTF-8'>
+  rejs = [json.loads(x) for x in open(rej)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.10/unittest/case.py:549: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  method()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bad_fields (__main__.TestOtherRejections) ... ok
+test_bad_tag_format (__main__.TestOtherRejections) ... ok
+test_future_timestamp (__main__.TestOtherRejections) ... ok
+test_impersonation_with_sensor_b_key (__main__.TestOtherRejections) ... ok
+test_malformed (__main__.TestOtherRejections) ... ok
+test_unknown_device (__main__.TestOtherRejections) ... ok
+test_canonical_format (__main__.TestPrimitives) ... ok
+test_device_with_pipe_refused (__main__.TestPrimitives) ... ok
+test_keys_mode_and_enrolment (__main__.TestPrimitives) ... ok
+test_sign_matches_hmac (__main__.TestPrimitives) ... ok
+test_changed_reading (__main__.TestR3Vectors) ... ok
+test_forged_does_not_move_state (__main__.TestR3Vectors) ... ok
+test_missing_tag (__main__.TestR3Vectors) ... ok
+test_older_than_window (__main__.TestR3Vectors) ... ok
+test_repeated_message (__main__.TestR3Vectors) ... ok
+test_valid_two_sensors_all_accepted (__main__.TestR3Vectors) ... ok
+test_wrong_key (__main__.TestR3Vectors) ... ok
+test_a_naive_restart_rejected (__main__.TestReboot) ... ok
+test_b_epoch_restart_accepted_and_replay_rejected (__main__.TestReboot) ... ok
+test_window_exact_accepted (__main__.TestWindowBoundary) ... ok
+test_window_minus_1s_accepted (__main__.TestWindowBoundary) ... ok
+test_window_plus_1s_rejected (__main__.TestWindowBoundary) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 4.725s
+
+OK
+
+  reboot(a) naive: rejected/sent = 10/10 
+  reboot(b) epoch 1->2: accepted 10/10, pre-reboot replay rejected 

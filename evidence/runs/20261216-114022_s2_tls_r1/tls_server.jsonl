@@ -1,0 +1,4 @@
+{"cipher": "TLS_AES_256_GCM_SHA384", "event": "handshake_ok", "server_handshake_ns": 89316517, "src_ip": "10.0.0.1", "ts": 1797439242.732556, "version": "TLSv1.3"}
+{"cipher": "TLS_AES_256_GCM_SHA384", "event": "handshake_ok", "server_handshake_ns": 47759612, "src_ip": "10.0.0.3", "ts": 1797439242.747679, "version": "TLSv1.3"}
+{"event": "closed", "readings": 500, "src_ip": "10.0.0.3", "ts": 1797439293.622005}
+{"event": "closed", "readings": 500, "src_ip": "10.0.0.1", "ts": 1797439293.747825}

@@ -1,0 +1,17 @@
+# RUN_ID 20261216-112421_phase2
+sudo timeout 180 python3 src/run_scenario.py phase2
+root: cd /opt/pox && python3 pox.py sdwn_learning > <RUN>/pox.log 2>&1 &
+root: topology_auth.build()  # sta1, sta2, sta3, att + ap1 (failMode=secure)
+sta1: ping -c 3 -W 2 10.0.0.2
+sta3: ping -c 3 -W 2 10.0.0.2
+att: ping -c 3 -W 2 10.0.0.2
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/gateway_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/gateway_rejects.jsonl --state /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/state/gateway_state.json
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --count 50 --interval 0.2 --device sensor-A --temp 21.5 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_sensor-A.jsonl
+sta3: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --count 50 --interval 0.2 --device sensor-B --temp 24.25 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/state/sensor-B.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_sensor-B.jsonl
+att: python3 /home/osboxes/capstone/tests/vectors_mininet.py --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_sensor-A.jsonl --manifest /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/vectors_manifest.jsonl --station att --vectors changed_reading,wrong_key,missing_tag,replay,unknown_device,spoof_A_with_B_key
+sta1: python3 /home/osboxes/capstone/tests/vectors_mininet.py --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_sensor-A.jsonl --manifest /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/vectors_manifest.jsonl --station sta1 --vectors stale
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 10 --interval 0.1 --temp 22.0 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/state/sensor-A.epoch --naive-reboot --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_reboot_a.jsonl
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 10 --interval 0.1 --temp 22.0 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_reboot_b.jsonl
+att: python3 /home/osboxes/capstone/tests/vectors_mininet.py --sent-log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/sent_sensor-A.jsonl --manifest /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/vectors_manifest.jsonl --station att --vectors reboot_replay_pre_reboot
+sta2: python3 /opt/sdwn-lab/scripts/iot_gateway.py --log /home/osboxes/capstone/evidence/runs/20261216-112421_phase2/original_gateway.jsonl
+att: python3 /opt/sdwn-lab/scripts/iot_sender.py --device sensor-A --count 1 --temp 99.0

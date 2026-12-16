@@ -1,0 +1,12 @@
+# secrets (lab-only keys, env files, private keys)
+keys/
+*.key
+*.pem
+*.env
+# build products / archives
+*.zip
+__pycache__/
+*.pyc
+report/report.docx
+# state written by runs outside evidence/
+state/

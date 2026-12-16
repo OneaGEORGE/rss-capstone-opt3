@@ -1,0 +1,36 @@
+# generated 2026-12-16T16:16:50Z
+## lsb_release
+Distributor ID:	Ubuntu
+Description:	Ubuntu 22.04.5 LTS
+Release:	22.04
+Codename:	jammy
+## kernel
+5.15.0-25-generic
+## python
+Python 3.10.12
+## Mininet-WiFi
+Name: mininet-wifi
+Version: 2.7
+Location: /usr/local/lib/python3.10/dist-packages/mininet_wifi-2.7-py3.10.egg
+[method: pip3 show mininet-wifi]
+mn_wifi module path: /usr/local/lib/python3.10/dist-packages/mininet_wifi-2.7-py3.10.egg/mn_wifi
+git describe (/opt/mininet-wifi): v2.4.3-691-g90c2d1df
+mn --version: 2.3.1b4
+mn_wifi VERSION: 2.7
+## suricata
+This is Suricata version 6.0.4 RELEASE
+## ovs
+ovs-vsctl (Open vSwitch) 2.17.12
+## wazuh
+no Wazuh on this VM
+## tools
+pandoc: MISSING
+soffice: /usr/bin/soffice
+dot: MISSING
+tcpdump: /usr/bin/tcpdump
+tshark: MISSING
+pdfinfo: /usr/bin/pdfinfo
+## matplotlib
+matplotlib OK 3.5.1
+## sudo
+SUDO_OK

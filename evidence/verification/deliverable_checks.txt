@@ -1,0 +1,7 @@
+PASS     Name    RSS_Capstone_Opt3_Onea_Nita_Report.pdf, RSS_Capstone_Opt3_Onea_Nita_Evidence.zip
+PASS     ZIP     RSS_Capstone_Opt3_Onea_Nita_Evidence.zip (261 entries; command in evidence/README.md)
+PASS     Pages   RSS_Capstone_Opt3_Onea_Nita_Report.pdf: 12 pages, 8 before Appendix (pdfinfo + pdftotext)
+PASS     SecZIP  RSS_Capstone_Opt3_Onea_Nita_Evidence.zip: hits=none
+PASS     SecGit  222 files: hits=none
+PASS     TLSkey  no *.key/*.pem outside keys/; report cites /opt/rss-session4/state/server.crt
+PASS     Pcap    9 pcaps, 0 > 5 MB

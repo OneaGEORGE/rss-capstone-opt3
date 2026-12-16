@@ -1,0 +1,8 @@
+VECTOR changed_reading sent from att (190 B)
+VECTOR wrong_key sent from att (192 B)
+VECTOR missing_tag sent from att (115 B)
+VECTOR replay sent from att (190 B)
+VECTOR unknown_device sent from att (188 B)
+VECTOR spoof_A_with_B_key sent from att (191 B)
+VECTOR stale sent from sta1 (191 B)
+VECTOR reboot_replay_pre_reboot sent from att (190 B)

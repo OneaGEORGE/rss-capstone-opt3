@@ -1,0 +1,15 @@
+# Phase 2 test vectors, run 20261216-122554_phase2
+# sources: evidence/runs/20261216-122554_phase2/vectors_manifest.jsonl, gateway_rejects.jsonl, gateway_accepted.jsonl, sent_*.jsonl
+vector                     | from | expected           | observed reason    | result
+changed_reading            | att  | bad_tag            | bad_tag            | PASS
+wrong_key                  | att  | bad_tag            | bad_tag            | PASS
+missing_tag                | att  | missing_tag        | missing_tag        | PASS
+replay                     | att  | replay_or_old_seq  | replay_or_old_seq  | PASS
+unknown_device             | att  | unknown_device     | unknown_device     | PASS
+spoof_A_with_B_key         | att  | bad_tag            | bad_tag            | PASS
+stale                      | sta1 | stale_timestamp    | stale_timestamp    | PASS
+reboot_replay_pre_reboot   | att  | old_epoch          | old_epoch          | PASS
+sensor-A sent 50 accepted 50; sensor-B sent 50 accepted 50  -> PASS
+reboot (a) naive restart (no epoch bump): sent 10 rejected 10 (replay_or_old_seq) accepted 0 -> PASS
+reboot (b) epoch bumped to 2: sent 10 accepted 10 rejected 0 -> PASS (pre-reboot replay: see vector row reboot_replay_pre_reboot)
+OVERALL: ALL PASS

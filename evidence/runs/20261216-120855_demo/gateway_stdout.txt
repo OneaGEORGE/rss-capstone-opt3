@@ -1,0 +1,13 @@
+GATEWAY READY on 10.0.0.2:56830
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797440959.814}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-B", "epoch": 1, "seq": 1, "src_ip": "10.0.0.3", "temp_c": 24.25, "ts": 1797440959.826}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 2, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797440960.02}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-B", "epoch": 1, "seq": 2, "src_ip": "10.0.0.3", "temp_c": 24.25, "ts": 1797440960.033}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 3, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797440960.22}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-B", "epoch": 1, "seq": 3, "src_ip": "10.0.0.3", "temp_c": 24.25, "ts": 1797440960.232}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-B", "epoch": 1, "seq": 10, "src_ip": "10.0.0.3", "temp_c": 24.25, "ts": 1797440961.64}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-B", "epoch": 1, "seq": 20, "src_ip": "10.0.0.3", "temp_c": 24.25, "ts": 1797440963.647}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 30, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797440965.667}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 40, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797440967.685}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 50, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797440969.692}
+GATEWAY STOPPED

@@ -1,0 +1,8 @@
+{"vector": "changed_reading", "expected": "bad_tag", "station": "att", "len": 190, "msg_sha256": "22fdf8129301a5213dfaf8ae7d4c5e4590f1b416affcb4202b16cc1a995eb451"}
+{"vector": "wrong_key", "expected": "bad_tag", "station": "att", "len": 192, "msg_sha256": "aa351294cc998ec7e06c583873ec0e522221cd5124d0f02dfd88a310792eb209"}
+{"vector": "missing_tag", "expected": "missing_tag", "station": "att", "len": 115, "msg_sha256": "a8bd89e109623d09a0f24b040ed89d613da2976b6a5ed238f304aa1919666250"}
+{"vector": "replay", "expected": "replay_or_old_seq", "station": "att", "len": 190, "msg_sha256": "9af97ab64199699e35126160e974a47f1cbdf48d218db54ba818715010f37400"}
+{"vector": "unknown_device", "expected": "unknown_device", "station": "att", "len": 187, "msg_sha256": "4a8463572ee4dd5cb050519a790230e90ed1ec57ec4bc1a36e244d0d4a43e79b"}
+{"vector": "spoof_A_with_B_key", "expected": "bad_tag", "station": "att", "len": 192, "msg_sha256": "0ff88771b01f31af1dd5d41ba303e118b4ba08fe6965eef58e9f249b967391a5"}
+{"vector": "stale", "expected": "stale_timestamp", "station": "sta1", "len": 191, "msg_sha256": "332b2d2d450fd25e76138656fab144efc3888eeca566c53a99a951b8cfd54994"}
+{"vector": "reboot_replay_pre_reboot", "expected": "old_epoch", "station": "att", "len": 190, "msg_sha256": "dd17ab0d8be46a16e2d6ce951f925df65455ac489bf3466a3dcf8dca7ab7fa94"}

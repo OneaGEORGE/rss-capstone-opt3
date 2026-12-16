@@ -1,0 +1,2 @@
+# ORIGINAL /opt/sdwn-lab/scripts/iot_gateway.py log line for a sensor-A reading sent from att (10.0.0.4) with the ORIGINAL iot_sender.py --device sensor-A --temp 99.0
+{"application_anomaly": true, "device": "sensor-A", "seq": 1, "src_ip": "10.0.0.4", "temp_c": 99.0, "ts": 1797440957.4}

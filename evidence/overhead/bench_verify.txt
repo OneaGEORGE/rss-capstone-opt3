@@ -1,0 +1,5 @@
+# bench_verify.py, CPython 3.10.12, 100000 iterations
+verify_on (Verifier.verify, full checks): n=100000 median_ns=12310 p95_ns=35448 mean_ns=17491
+verify_on last accepted state == (1, 100000): True
+sign_only (HMAC-SHA256 over canonical): n=100000 median_ns=4309 p95_ns=11167 mean_ns=5631
+auth_off_parse (json.loads only): n=100000 median_ns=2255 p95_ns=6268 mean_ns=2953

@@ -1,0 +1,15 @@
+# clean-up proof, 2026-12-16T17:14:19Z (UTC), host osboxes
+## sudo mn -c (exit code; output suppressed)
+mn -c exit=0
+## pgrep -af 'iot_|hostapd|wmediumd|mininet|pox.py|tls_server_s2|tcpdump' (excluding this script)
+no matching processes
+## leftover interfaces from ip -br link matching wlan|hwsim|sta|ap|mn-
+count=0
+## OVS bridges left (ovs-vsctl list-br)
+count=0
+## mac80211_hwsim module loaded?
+mac80211_hwsim not loaded
+## leftover temp files from our runs (/tmp: *.apconf, mn-*, wmediumd*, hostapd*, tmp* dirs from tests)
+count=0
+## capstone-local leftovers: root-owned src/__pycache__ (from sudo runs)
+drwxrwxr-x 2 osboxes osboxes 4096 Dec 16 12:08 src/__pycache__

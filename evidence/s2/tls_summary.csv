@@ -1,0 +1,15 @@
+metric,median,p95,mean,min,max,n,source
+msg_frame,205.0,206,205.173,202,206,3000,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+ack_per_msg,66.0,66.0,66.0,66.0,66.0,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+hs_bytes,2724.0,2724,2724,2724,2724,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+hs_ms_cap,43.811,113.148,57.935,23.268,113.148,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+hs_frames,10.0,10,10,10,10,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+ticket_bytes,642.0,642,642,642,642,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+teardown_bytes,132.0,132,132,132,132,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+total_per_msg,278.435,278.95,278.432,277.92,278.95,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+lat,4.433,8.295,4.868,1.396,48.925,3000,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+cli_setup,47.413,121.36,59.921,23.342,121.36,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+cli_hs,28.968,97.54,45.542,15.31,97.54,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+rec_len,139.0,140,139.173,136,140,3000,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+coalesced,0.0,0,0,0,0,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
+retx,0.0,0,0,0,0,6,evidence/runs/20261216-114022_s2_tls_r1; evidence/runs/20261216-114144_s2_tls_r2; evidence/runs/20261216-114302_s2_tls_r3
