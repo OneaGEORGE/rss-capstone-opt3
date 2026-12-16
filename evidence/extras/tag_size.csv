@@ -1,0 +1,5 @@
+encoding,tag_chars,payload_median_B,frame_median_B,tag_overhead_vs_off_B,saving_vs_current_B,n,source
+"hex, 256 bit (current)",64,191.0,233.0,75.0,0.0,3000,"evidence/runs/*_overhead_on_r{1,2,3}/sent_sensor-*.jsonl; auth-off median from *_overhead_off_r*"
+"base64url, 256 bit",43,170.0,212.0,54.0,21.0,3000,"evidence/runs/*_overhead_on_r{1,2,3}/sent_sensor-*.jsonl; auth-off median from *_overhead_off_r*"
+"hex, 128 bit (truncated)",32,159.0,201.0,43.0,32.0,3000,"evidence/runs/*_overhead_on_r{1,2,3}/sent_sensor-*.jsonl; auth-off median from *_overhead_off_r*"
+"base64url, 128 bit (truncated)",22,149.0,191.0,33.0,42.0,3000,"evidence/runs/*_overhead_on_r{1,2,3}/sent_sensor-*.jsonl; auth-off median from *_overhead_off_r*"

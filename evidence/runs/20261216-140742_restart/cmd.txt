@@ -1,0 +1,16 @@
+# RUN_ID 20261216-140742_restart
+sudo timeout 180 python3 src/run_extras.py restart
+root: cd /opt/pox && python3 pox.py sdwn_learning > <RUN>/pox.log 2>&1 &
+root: topology_auth.build()  # sta1, sta2, sta3, att + ap1 (failMode=secure)
+sta1: ping -c 2 -W 2 10.0.0.2
+sta3: ping -c 2 -W 2 10.0.0.2
+att: ping -c 2 -W 2 10.0.0.2
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/gw1_state_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/gw1_state_rejects.jsonl --state /home/osboxes/capstone/evidence/runs/20261216-140742_restart/state/gateway_state.json
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 10 --interval 0.2 --temp 21.5 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-140742_restart/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/sent_A_before.jsonl
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/gw2_state_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/gw2_state_rejects.jsonl --state /home/osboxes/capstone/evidence/runs/20261216-140742_restart/state/gateway_state.json
+att: python3 /home/osboxes/capstone/tests/vectors_mininet.py --station att --vectors replay --sent-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/sent_A_before.jsonl --manifest /home/osboxes/capstone/evidence/runs/20261216-140742_restart/manifest_gw2.jsonl
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 5 --interval 0.2 --temp 21.5 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-140742_restart/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/sent_A_after.jsonl
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/gw3_nostate_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/gw3_nostate_rejects.jsonl 
+att: python3 /home/osboxes/capstone/tests/vectors_mininet.py --station att --vectors replay --sent-log /home/osboxes/capstone/evidence/runs/20261216-140742_restart/sent_A_before.jsonl --manifest /home/osboxes/capstone/evidence/runs/20261216-140742_restart/manifest_gw3.jsonl
+sta2: python3 /home/osboxes/capstone/tools/bench_verify.py
+sta2: python3 /home/osboxes/capstone/tools/bench_verify.py --iter 200 --gap-ms 50

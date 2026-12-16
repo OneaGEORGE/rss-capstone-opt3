@@ -1,0 +1,21 @@
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=15.7 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=10.3 ms
+
+--- 10.0.0.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 2449ms
+rtt min/avg/max/mdev = 10.325/13.016/15.707/2.691 ms
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=17.4 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=7.26 ms
+
+--- 10.0.0.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 7.262/12.306/17.350/5.044 ms
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=13.2 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=3.77 ms
+
+--- 10.0.0.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 3.771/8.508/13.245/4.737 ms

@@ -1,0 +1,18 @@
+GATEWAY READY on 10.0.0.2:56830
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448082.898}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 2, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448083.107}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 3, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448083.302}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 4, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448083.508}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 5, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448083.706}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 6, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448083.907}
+GATEWAY STOPPED
+GATEWAY READY on 10.0.0.2:56830
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448087.441}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 2, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448087.642}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 3, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448087.847}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 4, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448088.049}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 5, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448088.248}
+GATEWAY STOPPED
+GATEWAY READY on 10.0.0.2:56830
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 1, "seq": 10, "src_ip": "10.0.0.4", "temp_c": 21.5, "ts": 1797448090.649}
+GATEWAY STOPPED

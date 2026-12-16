@@ -117,8 +117,8 @@ row("Ver", "versions of Ubuntu, Mininet-WiFi, Suricata, Wazuh", "evidence/env/ve
 # --- deliverable checks
 pages = sh(f"pdfinfo {PDF} | awk '/^Pages/{{print $2}}'").strip()
 before = sh(f"pdftotext {PDF} - | awk '/\\f/{{p++}} /Appendix A\\. Diffs against/{{print p; exit}}'").strip()
-row("Pages", "PDF at most 8 pages before Appendix", f"{PDF}: {pages} pages, {before} before Appendix (pdfinfo + pdftotext)",
-    before.isdigit() and int(before) <= 8)
+row("Pages", "PDF at most 9 pages before Appendix (limit raised to 9 by the authors, 2026-12-16)", f"{PDF}: {pages} pages, {before} before Appendix (pdfinfo + pdftotext)",
+    before.isdigit() and int(before) <= 9)
 # a real private key block, or a credential assignment; mere mentions of "private key" / "wazuh.env" in prose are not secrets
 SECRET = re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:password\s*[=:]\s*\S)|(?i:api[_-]?key\s*[=:]\s*\S)|(?i:\btoken\s*[=:]\s*\S)")
 keyhex = set()

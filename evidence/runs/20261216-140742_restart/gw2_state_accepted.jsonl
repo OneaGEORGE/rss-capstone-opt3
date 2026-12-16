@@ -1,0 +1,5 @@
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 1, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448087.441}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 2, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448087.642}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 3, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448087.847}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 4, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448088.049}
+{"application_anomaly": false, "auth": "ok", "device": "sensor-A", "epoch": 2, "seq": 5, "src_ip": "10.0.0.1", "temp_c": 21.5, "ts": 1797448088.248}

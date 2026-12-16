@@ -13,8 +13,6 @@
   backslash" (Python 3.10). Worked: moved the formatter to tools/demo_fmt.py.
 - P5/3 (PDF): pandoc missing, so no pandoc route. Worked: tools/md2docx.py (python-docx, already installed) + soffice.
   First PDF had squeezed tables (LibreOffice ignores cell widths); worked: set the table grid column widths too.
-
-## Phase 7 / step 1 (gh auth status), 2026-12-16
-- Error: `gh: command not found`, then after install: "You are not logged into any GitHub hosts. Run gh auth login to authenticate."
-- Tried: installed gh 2.4.0 from Ubuntu apt (`sudo apt-get install -y gh`).
-- Result: user approved a `gh auth login --web` device code; logged in as OneaGEORGE, `gh auth setup-git`, repo-local git identity. Note: gh 2.4.0 has no --git-protocol flag.
+- P7/1 (gh auth status): `gh: command not found`, then after install: "You are not logged into any GitHub hosts. Run gh auth login to authenticate."
+  Tried: installed gh 2.4.0 from Ubuntu apt (`sudo apt-get install -y gh`). Worked: the user approved a `gh auth login --web`
+  device code; logged in, `gh auth setup-git`, repo-local git identity. Note: gh 2.4.0 has no --git-protocol flag.

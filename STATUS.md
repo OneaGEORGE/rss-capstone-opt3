@@ -1,27 +1,22 @@
 # STATUS
-Phase done: 0-5, 6 (independent verification), 2026-12-16. S1 NOT DONE (no Wazuh, no keys/wazuh.env).
-Team: Onea George, Nita Radu; PREFIX = RSS_Capstone_Opt3_Onea_Nita
-Files (Phase 6): evidence/TRACEABILITY.md, evidence/verification/{verification_report.txt, verify_numbers.txt,
-  deliverable_checks.txt, cleanup_after_phase6.txt, test_offline_phase6.txt}, new run evidence/runs/20261216-122554_phase2,
-  tools/verify_numbers.py, tools/phase6_checks.py; rebuilt report/REPORT.md tables, PDF and ZIP; evidence/README.md (+Phase 6)
+Phase done: extras after Phase 7 (5 improvements chosen by the user), 2026-12-16. Phases 0-7 done earlier; S1 NOT DONE (no Wazuh).
+Team: Onea George, Nita Radu; PREFIX = RSS_Capstone_Opt3_Onea_Nita; repo https://github.com/OneaGEORGE/rss-capstone-opt3
+Files: src/run_extras.py, tests/flood_mininet.py, tools/{summarize_extras.py, tag_size.py, gen_mtls_certs.sh};
+  --mtls in src/run_s2_tls.py, src/tls_{client,server}_s2.py, tools/summarize_s2.py; tools/bench_verify.py --iter/--gap-ms;
+  runs 20261216-140742_restart, 20261216-141057_flood, 20261216-14{1341,1503,1625}_s2_mtls_r{1,2,3};
+  evidence/extras/*, evidence/s2/mtls_*; REPORT.md 4.3/4.4/4.5/4.7/5 + Tables 5,6,8,10 (old 5,6 -> 7,9)
 Key numbers:
-- offline tests Ran 25 OK -> evidence/verification/test_offline_phase6.txt
-- reproduction run OVERALL: ALL PASS -> evidence/runs/20261216-122554_phase2/test_vectors_output.txt
-- verify_numbers: 244 numbers checked, 0 mismatches -> evidence/verification/verify_numbers.txt
-- traceability 35 rows: 34 PASS, 0 FAIL, S1 NOT DONE -> evidence/TRACEABILITY.md
-- PDF 12 pages, 8 before Appendix (limit 8); ZIP 261 entries; secrets none -> evidence/verification/deliverable_checks.txt
-- clean-up after re-run: 0 processes/interfaces/bridges/temp files -> evidence/verification/cleanup_after_phase6.txt
-Fixed in Phase 6: stale Problems-log block (3 entries missing), duplicated reboot_replay row in vectors block,
-  Table 5/6 order, cleanup_proof.sh OUT override. Details: evidence/verification/verification_report.txt
+- gateway restart in Mininet: with --state replay rejected (replay_or_old_seq), without state accepted -> evidence/extras/restart_result.txt
+- flood: valid accepted 200/200, 182/200, 39/200 at 0/500/3000 forged/s; 0 socket-buffer drops -> evidence/extras/flood_summary.csv
+- verify(): host sparse median 169.65 us vs tight 12.31 us; sta2 sparse 159.82 / tight 20.62 -> evidence/extras/verify_gap.md
+- tag: 191 B hex-256 -> 149 B base64url-128 payload median -> evidence/extras/tag_size.csv
+- mTLS: handshake 3928 B vs 2724 B; att no-cert and wrong-cert rejected 3/3 runs -> evidence/s2/mtls_{summary.csv,negative.txt}
+- checks: offline tests Ran 25 OK; verify_numbers 360 checked 0 mismatches; traceability 34 PASS 0 FAIL; PDF 13 pages, 9 before Appendix
 Assumptions:
-- Phase 6 clean-up re-check written to evidence/verification/ so the Phase 5 proof cited in the report stays unchanged
-- verify_numbers.py skips 1-digit integers; matches within the cited files of the same subsection (rounding, us<->ms)
-- Secret scan = real PEM private-key blocks, password/token/api-key assignments, key hex from keys/ (prose mentions ignored)
-- Earlier assumptions (Phase 5) unchanged: PDF via python-docx + soffice; GitHub URL placeholder until Phase 7
-Open issues: PDF main body exactly at the 8-page limit. S1 NOT DONE. in-Mininet verify median > bench (both reported).
-  Gateway restart replay tested offline only.
-Phase 7 DONE 2026-12-16: repo https://github.com/OneaGEORGE/rss-capstone-opt3 (public), commit 8ab57dd3f98d643e35c0e9d3aaad7f4183a686b4
-  (ls-remote == rev-parse). URL in REPORT.md s.8 + evidence/README.md; PDF 12 pages, 8 before Appendix; checks 34 PASS 0 FAIL.
-  Secret scan of 222 staged files: prose mentions only, 0 key hex. Installed gh 2.4.0 (apt); git identity repo-local, GitHub noreply email.
-  STATUS.md + PROBLEMS.md notes pushed in a follow-up commit.
-Next phase: none (all phases done; S1 NOT DONE)
+- Page limit raised to 9 before Appendix by the user (phase6_checks.py updated)
+- First flood run deleted (not cited) and re-run with /proc/net/snmp UDP counters added
+- Flood stages gzip logs > 200 kB to keep the ZIP small; mTLS certs RSA-2048 like the course server cert, keys in keys/mtls/
+- Tag sizes are offline re-encodings, not sent over Mininet
+Open issues: flood loss located only as "before the gateway socket" (radio/AP/OpenFlow path). S1 NOT DONE.
+  demo/ not updated for the extras. Changes committed locally only; push to GitHub awaits the user's OK.
+Next phase: push (on request)

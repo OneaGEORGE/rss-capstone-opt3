@@ -1,0 +1,2 @@
+SENT 500 readings over TLS from sensor-B (setup 38997 us)
+SENT 500 readings over TLS from sensor-A (setup 37314 us)

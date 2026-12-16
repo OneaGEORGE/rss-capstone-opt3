@@ -1,0 +1,12 @@
+# RUN_ID 20261216-141625_s2_mtls_r3
+sudo timeout 180 python3 src/run_s2_tls.py 3 mtls
+root: cd /opt/pox && python3 pox.py sdwn_learning > <RUN>/pox.log 2>&1 &
+root: topology_auth.build()  # sta1, sta2, sta3, att + ap1 (failMode=secure)
+sta1: ping -c 2 -W 2 10.0.0.2
+sta3: ping -c 2 -W 2 10.0.0.2
+sta2: tcpdump -i sta2-wlan0 -n -s 0 -w /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/tls.pcap tcp port 8443
+sta2: python3 /home/osboxes/capstone/src/tls_server_s2.py --timing-csv /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/tls_timing.csv --log /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/tls_server.jsonl --client-ca /home/osboxes/capstone/keys/mtls/ca.crt
+sta1: python3 /home/osboxes/capstone/src/tls_client_s2.py --count 500 --interval 0.1 --summary /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/client_summary.jsonl --device sensor-A --temp 21.5 --cert /home/osboxes/capstone/keys/mtls/sensor-A.crt --key /home/osboxes/capstone/keys/mtls/sensor-A.key
+sta3: python3 /home/osboxes/capstone/src/tls_client_s2.py --count 500 --interval 0.1 --summary /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/client_summary.jsonl --device sensor-B --temp 24.25 --cert /home/osboxes/capstone/keys/mtls/sensor-B.crt --key /home/osboxes/capstone/keys/mtls/sensor-B.key
+att: python3 /home/osboxes/capstone/src/tls_client_s2.py --count 3 --interval 0.1 --probe --summary /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/att_summary.jsonl --device sensor-A --temp 99.0
+att: python3 /home/osboxes/capstone/src/tls_client_s2.py --count 3 --interval 0.1 --probe --summary /home/osboxes/capstone/evidence/runs/20261216-141625_s2_mtls_r3/att_summary.jsonl --device sensor-A --temp 99.0 --cert /home/osboxes/capstone/keys/mtls/sensor-B.crt --key /home/osboxes/capstone/keys/mtls/sensor-B.key

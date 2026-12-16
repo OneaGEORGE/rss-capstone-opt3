@@ -1,0 +1,1 @@
+{"device_claimed": "sensor-A", "epoch": 1, "event_type": "iot_auth_reject", "msg_sha256": "07bac5443818d49f0073c1bf3fe89ff6d88b19370c5cab7e5b8c14910d608268", "reason": "replay_or_old_seq", "seq": 10, "src_ip": "10.0.0.4", "src_port": 51770, "t_utc": "2026-12-16T19:08:07.127+00:00"}

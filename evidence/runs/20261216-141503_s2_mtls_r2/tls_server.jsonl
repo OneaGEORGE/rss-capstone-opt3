@@ -1,0 +1,10 @@
+{"cipher": "TLS_AES_256_GCM_SHA384", "client_cn": "sensor-A", "event": "handshake_ok", "server_handshake_ns": 24186850, "src_ip": "10.0.0.1", "ts": 1797448521.173821, "version": "TLSv1.3"}
+{"cipher": "TLS_AES_256_GCM_SHA384", "client_cn": "sensor-B", "event": "handshake_ok", "server_handshake_ns": 28431244, "src_ip": "10.0.0.3", "ts": 1797448521.181191, "version": "TLSv1.3"}
+{"event": "closed", "readings": 500, "src_ip": "10.0.0.3", "ts": 1797448576.385587}
+{"event": "closed", "readings": 500, "src_ip": "10.0.0.1", "ts": 1797448576.477641}
+{"error": "SSLError: [SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1009)", "event": "error", "src_ip": "10.0.0.4", "ts": 1797448576.582999}
+{"cipher": "TLS_AES_256_GCM_SHA384", "client_cn": "sensor-B", "event": "handshake_ok", "server_handshake_ns": 20164846, "src_ip": "10.0.0.4", "ts": 1797448576.760689, "version": "TLSv1.3"}
+{"client_cn": "sensor-B", "device_claimed": "sensor-A", "event": "reject", "reason": "device_cert_mismatch", "seq": 1, "src_ip": "10.0.0.4", "ts": 1797448576.762069}
+{"client_cn": "sensor-B", "device_claimed": "sensor-A", "event": "reject", "reason": "device_cert_mismatch", "seq": 2, "src_ip": "10.0.0.4", "ts": 1797448576.855866}
+{"client_cn": "sensor-B", "device_claimed": "sensor-A", "event": "reject", "reason": "device_cert_mismatch", "seq": 3, "src_ip": "10.0.0.4", "ts": 1797448576.956486}
+{"event": "closed", "readings": 0, "src_ip": "10.0.0.4", "ts": 1797448578.062947}

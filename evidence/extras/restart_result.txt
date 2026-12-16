@@ -1,0 +1,6 @@
+# Gateway-restart replay test in Mininet, run 20261216-140742_restart
+# sources: evidence/runs/20261216-140742_restart/{gw1_state,gw2_state,gw3_nostate}_{accepted,rejects}.jsonl, manifest_gw*.jsonl, sent_A_*.jsonl
+step 1 gateway with --state: sensor-A sent 10 accepted 10
+step 2 gateway restarted WITH --state: att replays sensor-A seq 10 (sha 07bac5443818): replay_or_old_seq -> PASS
+step 2 sensor-A after restart (new epoch): sent 5 accepted 5 -> PASS
+step 3 gateway restarted WITHOUT state: same replay accepted: YES (expected YES = the known limit) -> PASS

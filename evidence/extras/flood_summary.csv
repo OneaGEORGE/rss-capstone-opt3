@@ -1,0 +1,4 @@
+stage,flood_target_rate,flood_sent,flood_rate_achieved,valid_sent,valid_accepted,valid_lost,gw_udp_in,gw_rcvbuf_errors,lost_before_gateway,bad_tag_rejected,other_rejects,reject_log_bytes,gw_reject_rate_per_s,gw_total_us_per_reject_median,valid_lat_median_ms,valid_lat_p95_ms,source
+f0_none,0,0,0,200,200,0,200,0,0,0,0,0,0,,3.535,5.444,"evidence/runs/20261216-141057_flood/{stage}_{flood.jsonl,udp_snmp.txt,rejects.jsonl[.gz],accepted.jsonl,timing.csv[.gz],sent_*.jsonl}"
+f1_500,500.0,5500,500.0,200,182,18,3820,0,1880,3638,0,1011364,333.2,177.23,12.468,55.305,"evidence/runs/20261216-141057_flood/{stage}_{flood.jsonl,udp_snmp.txt,rejects.jsonl[.gz],accepted.jsonl,timing.csv[.gz],sent_*.jsonl}"
+f2_3000,3000.0,33000,2999.9,200,39,161,7809,0,25391,7770,0,2160060,703.6,167.63,24.931,47.088,"evidence/runs/20261216-141057_flood/{stage}_{flood.jsonl,udp_snmp.txt,rejects.jsonl[.gz],accepted.jsonl,timing.csv[.gz],sent_*.jsonl}"

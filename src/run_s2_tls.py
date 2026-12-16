@@ -24,11 +24,14 @@ N, IVL = 500, 0.1          # 500 msgs per sensor at 10 msg/s
 
 def main():
     rep = int(sys.argv[1])
-    run_id = datetime.now().strftime('%Y%m%d-%H%M%S') + f'_s2_tls_r{rep}'
+    mode = sys.argv[2] if len(sys.argv) > 2 else 'tls'      # 'tls' (server auth only) or 'mtls'
+    assert mode in ('tls', 'mtls')
+    run_id = datetime.now().strftime('%Y%m%d-%H%M%S') + f'_s2_{mode}_r{rep}'
+    mk = os.path.join(ROOT, 'keys', 'mtls')                  # lab client PKI (tools/gen_mtls_certs.sh)
     rd = os.path.join(ROOT, 'evidence', 'runs', run_id)
     os.makedirs(rd)
     cmds = open(os.path.join(rd, 'cmd.txt'), 'w', encoding='utf-8')
-    cmds.write(f'# RUN_ID {run_id}\nsudo timeout 180 python3 src/run_s2_tls.py {rep}\n')
+    cmds.write(f'# RUN_ID {run_id}\nsudo timeout 180 python3 src/run_s2_tls.py {rep} {mode}\n')
 
     def log(node, cmd):
         cmds.write(f'{node}: {cmd}\n')
@@ -76,15 +79,22 @@ def main():
         procs.append(td)
         wait_file(f'{rd}/tcpdump_stderr.txt', 'listening on')
         gw = bg(sta2, f'{PY} {SRC}/tls_server_s2.py --timing-csv {rd}/tls_timing.csv '
-                f'--log {rd}/tls_server.jsonl', 'gateway_stdout.txt')
+                f'--log {rd}/tls_server.jsonl' + (f' --client-ca {mk}/ca.crt' if mode == 'mtls' else ''),
+                'gateway_stdout.txt')
         procs.append(gw)
         wait_file(f'{rd}/gateway_stdout.txt', 'TLS SERVER READY')
 
         snd = f'{PY} {SRC}/tls_client_s2.py --count {N} --interval {IVL} --summary {rd}/client_summary.jsonl'
-        pa = bg(sta1, f'{snd} --device sensor-A --temp 21.5', 'senders_stdout.txt')
-        pb = bg(sta3, f'{snd} --device sensor-B --temp 24.25', 'senders_stdout.txt')
+        cert = (lambda d: f' --cert {mk}/{d}.crt --key {mk}/{d}.key') if mode == 'mtls' else (lambda d: '')
+        pa = bg(sta1, f'{snd} --device sensor-A --temp 21.5' + cert('sensor-A'), 'senders_stdout.txt')
+        pb = bg(sta3, f'{snd} --device sensor-B --temp 24.25' + cert('sensor-B'), 'senders_stdout.txt')
         pa.wait(120)
         pb.wait(120)
+        if mode == 'mtls':   # negative tests from att: no client cert; sensor-B's cert claiming sensor-A
+            att = net.get('att')
+            neg = f'{PY} {SRC}/tls_client_s2.py --count 3 --interval 0.1 --probe --summary {rd}/att_summary.jsonl'
+            for extra in ('', cert('sensor-B')):
+                att.cmd(log('att', f'{neg} --device sensor-A --temp 99.0{extra}') + f' >> {rd}/att_stdout.txt 2>&1')
         time.sleep(2)
         gw.send_signal(signal.SIGTERM)
         gw.wait(10)

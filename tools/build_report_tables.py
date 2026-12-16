@@ -139,7 +139,7 @@ def b_bench():
 def b_s2():
     txt = rd('evidence/s2/hmac_vs_tls.md').splitlines()
     tab = [x for x in txt if x.startswith('|')]
-    return '\n'.join(tab) + '\n\nTable 6. HMAC (ours) vs TLS 1.3 (Session 4), copied from `evidence/s2/hmac_vs_tls.md`.'
+    return '\n'.join(tab) + '\n\nTable 9. HMAC (ours) vs TLS 1.3 (Session 4), copied from `evidence/s2/hmac_vs_tls.md`.'
 
 
 def b_s2tls():
@@ -150,7 +150,51 @@ def b_s2tls():
             ('rec_len', 'TLS record length (B)'), ('lat', 'one-way latency (ms)')]
     rows = [[lab, t[k]['median'], t[k]['p95'], t[k]['mean'], t[k]['n']] for k, lab in keys]
     return table(['TLS metric', 'median', 'p95', 'mean', 'n'], rows) + \
-        '\n\nTable 5. TLS measurements, 3 runs (`evidence/s2/tls_summary.csv`).'
+        '\n\nTable 7. TLS measurements, 3 runs (`evidence/s2/tls_summary.csv`).'
+
+
+def b_restart():
+    return ('```\n' + rd('evidence/extras/restart_result.txt').strip() +
+            '\n```\n\nSource: `evidence/extras/restart_result.txt` (tools/summarize_extras.py).')
+
+
+def b_verifygap():
+    tab = [x for x in rd('evidence/extras/verify_gap.md').splitlines() if x.startswith('|')]
+    return '\n'.join(tab) + '\n\nTable 5. verify() time by how it is called (`evidence/extras/verify_gap.md`).'
+
+
+def b_tagsize():
+    tab = [x for x in rd('evidence/extras/tag_size.md').splitlines() if x.startswith('|')]
+    return ('\n'.join(tab) + '\n\nTable 6. Tag encodings, offline re-encoding of the 3000 auth-on messages '
+            '(`evidence/extras/tag_size.csv`).')
+
+
+def b_mtls():
+    m = {r['metric']: r for r in csv.DictReader(open(os.path.join(EV, 's2', 'mtls_summary.csv')))}
+    t = tls()
+    keys = [('hs_bytes', 'handshake bytes'), ('hs_ms_cap', 'handshake time, capture, median (ms)'),
+            ('ticket_bytes', 'session ticket bytes'), ('msg_frame', 'TLS data frame per reading (B)'),
+            ('total_per_msg', 'amortized B/reading incl. handshake + teardown'), ('lat', 'one-way latency median (ms)')]
+    rows = [[lab, t[k]['median'], m[k]['median'], m[k]['n']] for k, lab in keys]
+    neg = [x.split(': ', 1)[1] for x in rd('evidence/s2/mtls_negative.txt').splitlines()[1:]]
+    return (table(['metric (median)', 'TLS, server auth only', 'mutual TLS', 'n (mTLS)'], rows) +
+            '\n\nTable 8. Mutual TLS vs server-only TLS, 3 runs each (`evidence/s2/mtls_summary.csv`, '
+            '`evidence/s2/tls_summary.csv`).\n\nNegative tests from `att`, every mTLS run: ' + neg[0] +
+            f' ({sum("PASS" in x for x in neg)}/{len(neg)} runs PASS, `evidence/s2/mtls_negative.txt`).')
+
+
+def b_flood():
+    r = list(csv.DictReader(open(os.path.join(EV, 'extras', 'flood_summary.csv'))))
+    keys = [('flood_rate_achieved', 'forged datagrams/s sent by att'), ('flood_sent', 'forged datagrams sent'),
+            ('gw_udp_in', 'datagrams reaching the gateway socket'), ('gw_rcvbuf_errors', 'gateway socket buffer drops'),
+            ('bad_tag_rejected', 'rejected as bad_tag'), ('gw_reject_rate_per_s', 'rejections/s at the gateway'),
+            ('gw_total_us_per_reject_median', 'gateway time per rejection, median (us)'),
+            ('reject_log_bytes', 'rejection log growth (B)'), ('valid_accepted', 'valid readings accepted (of 200)'),
+            ('valid_lat_median_ms', 'valid latency median (ms)'), ('valid_lat_p95_ms', 'valid latency p95 (ms)')]
+    rows = [[lab] + [x[k] for x in r] for k, lab in keys]
+    return (table(['metric', 'no flood', 'flood 500/s', 'flood 3000/s'], rows) +
+            '\n\nTable 10. Bad-tag flood from `att` while sensor-A and sensor-B each send 100 readings at 10 msg/s '
+            f"(`evidence/extras/flood_summary.csv`, run `{r[0]['source'].split('/{')[0]}`).")
 
 
 def b_problems():

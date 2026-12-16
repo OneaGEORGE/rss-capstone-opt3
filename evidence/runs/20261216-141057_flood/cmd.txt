@@ -1,0 +1,24 @@
+# RUN_ID 20261216-141057_flood
+sudo timeout 180 python3 src/run_extras.py flood
+root: cd /opt/pox && python3 pox.py sdwn_learning > <RUN>/pox.log 2>&1 &
+root: topology_auth.build()  # sta1, sta2, sta3, att + ap1 (failMode=secure)
+sta1: ping -c 2 -W 2 10.0.0.2
+sta3: ping -c 2 -W 2 10.0.0.2
+att: ping -c 2 -W 2 10.0.0.2
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_rejects.jsonl --timing-csv /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_timing.csv
+sta2: grep '^Udp:' /proc/net/snmp >> /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_udp_snmp.txt
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 100 --interval 0.1 --temp 21.5 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-141057_flood/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_sent_sensor-A.jsonl
+sta3: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-B --count 100 --interval 0.1 --temp 24.25 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-141057_flood/state/sensor-B.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_sent_sensor-B.jsonl
+sta2: grep '^Udp:' /proc/net/snmp >> /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f0_none_udp_snmp.txt
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_rejects.jsonl --timing-csv /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_timing.csv
+sta2: grep '^Udp:' /proc/net/snmp >> /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_udp_snmp.txt
+att: python3 /home/osboxes/capstone/tests/flood_mininet.py --count 5500 --rate 500 --summary /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_flood.jsonl
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 100 --interval 0.1 --temp 21.5 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-141057_flood/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_sent_sensor-A.jsonl
+sta3: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-B --count 100 --interval 0.1 --temp 24.25 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-141057_flood/state/sensor-B.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_sent_sensor-B.jsonl
+sta2: grep '^Udp:' /proc/net/snmp >> /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f1_500_udp_snmp.txt
+sta2: python3 /home/osboxes/capstone/src/iot_gateway_auth.py --auth on --log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_accepted.jsonl --reject-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_rejects.jsonl --timing-csv /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_timing.csv
+sta2: grep '^Udp:' /proc/net/snmp >> /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_udp_snmp.txt
+att: python3 /home/osboxes/capstone/tests/flood_mininet.py --count 33000 --rate 3000 --summary /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_flood.jsonl
+sta1: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-A --count 100 --interval 0.1 --temp 21.5 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-141057_flood/state/sensor-A.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_sent_sensor-A.jsonl
+sta3: python3 /home/osboxes/capstone/src/iot_sender_auth.py --auth on --device sensor-B --count 100 --interval 0.1 --temp 24.25 --epoch-file /home/osboxes/capstone/evidence/runs/20261216-141057_flood/state/sensor-B.epoch --sent-log /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_sent_sensor-B.jsonl
+sta2: grep '^Udp:' /proc/net/snmp >> /home/osboxes/capstone/evidence/runs/20261216-141057_flood/f2_3000_udp_snmp.txt

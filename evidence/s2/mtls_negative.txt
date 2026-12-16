@@ -1,0 +1,4 @@
+# mTLS negative tests from att (10.0.0.4); source: <run>/tls_server.jsonl, att_summary.jsonl
+evidence/runs/20261216-141341_s2_mtls_r1: no client cert -> handshake rejected (PEER_DID_NOT_RETURN_A_CERTIFICATE); sensor-B cert claiming sensor-A -> 3/3 readings rejected (device_cert_mismatch) -> PASS
+evidence/runs/20261216-141503_s2_mtls_r2: no client cert -> handshake rejected (PEER_DID_NOT_RETURN_A_CERTIFICATE); sensor-B cert claiming sensor-A -> 3/3 readings rejected (device_cert_mismatch) -> PASS
+evidence/runs/20261216-141625_s2_mtls_r3: no client cert -> handshake rejected (PEER_DID_NOT_RETURN_A_CERTIFICATE); sensor-B cert claiming sensor-A -> 3/3 readings rejected (device_cert_mismatch) -> PASS

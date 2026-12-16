@@ -16,9 +16,13 @@ def main():
     p.add_argument('--port', type=int, default=8443)
     p.add_argument('--timing-csv', required=True)
     p.add_argument('--log', required=True)
+    p.add_argument('--client-ca', help='mutual TLS: require a client cert from this CA; JSON device must equal cert CN')
     a = p.parse_args()
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(certfile=CERT_FILE, keyfile=KEY_FILE)
+    if a.client_ca:
+        ctx.verify_mode = ssl.CERT_REQUIRED
+        ctx.load_verify_locations(cafile=a.client_ca)
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind((a.bind, a.port))
@@ -37,8 +41,11 @@ def main():
         t0 = time.perf_counter_ns()
         try:
             tls = ctx.wrap_socket(conn, server_side=True)
+            cn = None
+            if a.client_ca:
+                cn = dict(x[0] for x in tls.getpeercert()['subject']).get('commonName')
             log(event='handshake_ok', src_ip=addr[0], version=tls.version(), cipher=tls.cipher()[0],
-                server_handshake_ns=time.perf_counter_ns() - t0)
+                server_handshake_ns=time.perf_counter_ns() - t0, client_cn=cn)
             f = tls.makefile('rb')
             n = 0
             for line in f:
@@ -46,6 +53,10 @@ def main():
                 t1 = time.perf_counter_ns()
                 m = json.loads(line)
                 pn = time.perf_counter_ns() - t1
+                if a.client_ca and m.get('device') != cn:      # device name bound to the client cert
+                    log(event='reject', reason='device_cert_mismatch', src_ip=addr[0], client_cn=cn,
+                        device_claimed=m.get('device'), seq=m.get('seq'))
+                    continue
                 with lock:
                     w.writerow([rx_us, m['ts_us'], m['device'], m['seq'], len(line), pn])
                 n += 1
