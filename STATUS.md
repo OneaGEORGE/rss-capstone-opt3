@@ -20,5 +20,8 @@ Assumptions:
 - Earlier assumptions (Phase 5) unchanged: PDF via python-docx + soffice; GitHub URL placeholder until Phase 7
 Open issues: PDF main body exactly at the 8-page limit. S1 NOT DONE. in-Mininet verify median > bench (both reported).
   Gateway restart replay tested offline only.
-Phase 7: BLOCKED at step 1. Installed gh 2.4.0 (apt). Not logged in -> run `gh auth login`; set git user.name/email. See PROBLEMS.md.
-Next phase: 7 (publish to GitHub), resume from step 1
+Phase 7 DONE 2026-12-16: repo https://github.com/OneaGEORGE/rss-capstone-opt3 (public), commit 8ab57dd3f98d643e35c0e9d3aaad7f4183a686b4
+  (ls-remote == rev-parse). URL in REPORT.md s.8 + evidence/README.md; PDF 12 pages, 8 before Appendix; checks 34 PASS 0 FAIL.
+  Secret scan of 222 staged files: prose mentions only, 0 key hex. Installed gh 2.4.0 (apt); git identity repo-local, GitHub noreply email.
+  STATUS.md + PROBLEMS.md notes pushed in a follow-up commit.
+Next phase: none (all phases done; S1 NOT DONE)

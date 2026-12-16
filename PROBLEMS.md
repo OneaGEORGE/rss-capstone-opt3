@@ -17,4 +17,4 @@
 ## Phase 7 / step 1 (gh auth status), 2026-12-16
 - Error: `gh: command not found`, then after install: "You are not logged into any GitHub hosts. Run gh auth login to authenticate."
 - Tried: installed gh 2.4.0 from Ubuntu apt (`sudo apt-get install -y gh`).
-- Result: blocked until the team runs `gh auth login` (interactive, needs the GitHub account). git user.name/user.email also unset.
+- Result: user approved a `gh auth login --web` device code; logged in as OneaGEORGE, `gh auth setup-git`, repo-local git identity. Note: gh 2.4.0 has no --git-protocol flag.
