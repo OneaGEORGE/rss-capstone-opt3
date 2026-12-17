@@ -1,7 +1,7 @@
 #!/bin/bash
-# report/REPORT.md -> report/report.docx -> RSS_Capstone_Opt3_Onea_Nita_Report.pdf (pandoc missing: python-docx + soffice)
+# report/REPORT.md -> report/report.docx -> RSS_Capstone_Opt3_Onea_Report.pdf (pandoc missing: python-docx + soffice)
 cd "$(dirname "$0")/.." || exit 1
-PREFIX=RSS_Capstone_Opt3_Onea_Nita
+PREFIX=RSS_Capstone_Opt3_Onea
 python3 tools/md2docx.py report/REPORT.md report/report.docx || exit 1
 (cd report && timeout 180 soffice --headless --convert-to pdf report.docx >/dev/null 2>&1) || exit 1
 mv report/report.pdf "$PREFIX"_Report.pdf

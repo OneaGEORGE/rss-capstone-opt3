@@ -1,7 +1,7 @@
-# Evidence: RSS Capstone Option 3 (authenticated IoT telemetry), Onea & Nita
+# Evidence: RSS Capstone Option 3 (authenticated IoT telemetry), George Onea
 
 Everything here was produced on the course Ubuntu VM (Mininet-WiFi, OVS, POX). The ZIP
-`RSS_Capstone_Opt3_Onea_Nita_Evidence.zip` holds `evidence/`, `src/`, `tests/` and `tools/`.
+`RSS_Capstone_Opt3_Onea_Evidence.zip` holds `evidence/`, `src/`, `tests/` and `tools/`.
 Keys are NOT included (lab-only secrets); regenerate them with `python3 tools/gen_keys.py`.
 GitHub: https://github.com/OneaGEORGE/rss-capstone-opt3
 
@@ -64,10 +64,10 @@ python3 tools/summarize_s2.py mtls                        # -> evidence/s2/mtls_
 bash tools/cleanup_proof.sh                               # -> evidence/cleanup/cleanup_proof.txt
 python3 tools/make_topology_fig.py                        # -> report/figures/topology.png
 python3 tools/build_report_tables.py                      # fills the AUTO blocks of report/REPORT.md
-bash tools/build_pdf.sh                                   # -> RSS_Capstone_Opt3_Onea_Nita_Report.pdf
-rm -rf src/__pycache__ tests/__pycache__ tools/__pycache__ RSS_Capstone_Opt3_Onea_Nita_Evidence.zip
-python3 -m zipfile -c RSS_Capstone_Opt3_Onea_Nita_Evidence.zip evidence src tests tools
-python3 -m zipfile -l RSS_Capstone_Opt3_Onea_Nita_Evidence.zip | tail -n 5
+bash tools/build_pdf.sh                                   # -> RSS_Capstone_Opt3_Onea_Report.pdf
+rm -rf src/__pycache__ tests/__pycache__ tools/__pycache__ RSS_Capstone_Opt3_Onea_Evidence.zip
+python3 -m zipfile -c RSS_Capstone_Opt3_Onea_Evidence.zip evidence src tests tools
+python3 -m zipfile -l RSS_Capstone_Opt3_Onea_Evidence.zip | tail -n 5
 # Phase 6: independent verification
 python3 tools/verify_numbers.py > evidence/verification/verify_numbers.txt   # prints only mismatches
 OUT=evidence/verification/cleanup_after_phase6.txt bash tools/cleanup_proof.sh

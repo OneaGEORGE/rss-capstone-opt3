@@ -1,9 +1,9 @@
-# TASK: RSS Lab Capstone, Option 3 (Authenticated IoT telemetry), done as a pair
+# TASK: RSS Lab Capstone, Option 3 (Authenticated IoT telemetry), done individually
 
 ## 0. Fill-ins (edit before starting)
-- SURNAME1=Onea  FIRSTNAME1=George   SURNAME2=Nita  FIRSTNAME2=Radu
-- PREFIX = RSS_Capstone_Opt3_<SURNAME1>_<SURNAME2>
-  Deliverables: PREFIX_Report.pdf, PREFIX_Evidence.zip (the video is recorded by us).
+- SURNAME=Onea  FIRSTNAME=George
+- PREFIX = RSS_Capstone_Opt3_<SURNAME>
+  Deliverables: PREFIX_Report.pdf, PREFIX_Evidence.zip (the video is recorded by me).
 - WAZUH = auto   (Stretch S1, see Phase 4: a local Wazuh manager on this VM if Phase 0 finds one;
   else the Wazuh VM if keys/wazuh.env exists; else skip). Course Wazuh manager version: 4.14.7.
   keys/wazuh.env (we create it, mode 0600, only for the remote route):
@@ -35,7 +35,7 @@ Then we measure what that protection costs.
   - S2 (mandatory for us): compare our HMAC scheme with TLS (Session 4) in one table: what each protects
     and what each costs (measured).
   - S1 (only if WAZUH=yes): one log line per rejection, picked up by Wazuh, with one alert shown.
-- Hand-in: our copies with a diff against the originals, the test-vector output, the gateway rejection
+- Hand-in: my copies with a diff against the originals, the test-vector output, the gateway rejection
   log, the overhead table.
 
 ## 3. Layout (~/capstone)

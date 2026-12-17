@@ -7,7 +7,7 @@ import csv, glob, os, re, subprocess, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-PREFIX = "RSS_Capstone_Opt3_Onea_Nita"
+PREFIX = "RSS_Capstone_Opt3_Onea"
 PDF, ZIP = f"{PREFIX}_Report.pdf", f"{PREFIX}_Evidence.zip"
 P2 = "evidence/runs/20261216-112421_phase2"
 P6 = sorted(glob.glob("evidence/runs/*_phase2"))[-1]  # newest phase2 run (Phase 6 reproduction)
@@ -77,8 +77,8 @@ row("H3", "hand-in: gateway rejection log", f"{P2}/gateway_rejects.jsonl", has(f
 row("H4", "hand-in: overhead table", "evidence/overhead/overhead_table.csv (+ .md)", os.path.isfile("evidence/overhead/overhead_table.md"))
 row("H5", "hand-in: report PDF", PDF, os.path.isfile(PDF))
 row("H6", "hand-in: evidence ZIP", ZIP, os.path.isfile(ZIP))
-row("H7", "demo script (video recorded by the team)", "demo/demo.sh, demo/DEMO_SCRIPT.md; evidence/runs/20261216-120855_demo",
-    os.path.isfile("demo/demo.sh") and has("demo/DEMO_SCRIPT.md", r"Speaker A", r"Speaker B"))
+row("H7", "demo script (video recorded by the author)", "demo/demo.sh, demo/DEMO_SCRIPT.md; evidence/runs/20261216-120855_demo",
+    os.path.isfile("demo/demo.sh") and has("demo/DEMO_SCRIPT.md", r"Presenter: George Onea"))
 # --- report sections
 secs = ["1. Question and answer", "2. Setup", "3. Method", "4. Results", "5. Analysis and limits", "6. Problems log",
         "7. Clean-up proof and references", "8. Bonus: GitHub"]
@@ -117,7 +117,7 @@ row("Ver", "versions of Ubuntu, Mininet-WiFi, Suricata, Wazuh", "evidence/env/ve
 # --- deliverable checks
 pages = sh(f"pdfinfo {PDF} | awk '/^Pages/{{print $2}}'").strip()
 before = sh(f"pdftotext {PDF} - | awk '/\\f/{{p++}} /Appendix A\\. Diffs against/{{print p; exit}}'").strip()
-row("Pages", "PDF at most 9 pages before Appendix (limit raised to 9 by the authors, 2026-12-16)", f"{PDF}: {pages} pages, {before} before Appendix (pdfinfo + pdftotext)",
+row("Pages", "PDF at most 9 pages before Appendix (limit raised to 9 by the author, 2026-12-16)", f"{PDF}: {pages} pages, {before} before Appendix (pdfinfo + pdftotext)",
     before.isdigit() and int(before) <= 9)
 # a real private key block, or a credential assignment; mere mentions of "private key" / "wazuh.env" in prose are not secrets
 SECRET = re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:password\s*[=:]\s*\S)|(?i:api[_-]?key\s*[=:]\s*\S)|(?i:\btoken\s*[=:]\s*\S)")

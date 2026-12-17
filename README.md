@@ -1,11 +1,11 @@
-# RSS Capstone, Option 3: authenticated IoT telemetry (Onea & Nita)
+# RSS Capstone, Option 3: authenticated IoT telemetry (George Onea)
 
 Course "Radio Systems Security", Session 3 IoT scenario on Mininet-WiFi. The course gateway trusts the
 `"device"` field of each UDP reading, so any station can pretend to be sensor-A. Our copies add a per-device
 HMAC-SHA256 tag over `RSS-IOT-v1|device|epoch|seq|ts_us|reading`, a freshness window and a per-device
 (epoch, seq) replay check, then measure the cost and compare with TLS 1.3 (Session 4).
 
-- Report: [RSS_Capstone_Opt3_Onea_Nita_Report.pdf](RSS_Capstone_Opt3_Onea_Nita_Report.pdf) (source: report/REPORT.md)
+- Report: [RSS_Capstone_Opt3_Onea_Report.pdf](RSS_Capstone_Opt3_Onea_Report.pdf) (source: report/REPORT.md)
 - Evidence and every command in run order: [evidence/README.md](evidence/README.md)
 - Demo: `bash demo/demo.sh` (plan: demo/DEMO_SCRIPT.md)
 

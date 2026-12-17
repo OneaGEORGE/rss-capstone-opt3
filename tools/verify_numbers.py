@@ -56,7 +56,7 @@ DERIVED = {
     "1997": ("RFC 2104 year", lambda: True),
     "6633": ("POX port, notes/course_facts.md", lambda: grep_src(r"6633", "notes/course_facts.md")),
     "56830": ("UDP port, notes/course_facts.md", lambda: grep_src(r"56830", "notes/course_facts.md")),
-    "180": ("timeout 180 per run (CLAUDE.md rule)", lambda: grep_src(r"timeout 180", "evidence/README.md")),
+    "180": ("timeout 180 per run (run-bound rule)", lambda: grep_src(r"timeout 180", "evidence/README.md")),
     "0600": ("key file mode, tools/gen_keys.py", lambda: grep_src(r"0o?600", "tools/gen_keys.py")),
     "0700": ("key dir mode, tools/gen_keys.py", lambda: grep_src(r"0o?700", "tools/gen_keys.py")),
 }

@@ -107,6 +107,8 @@ def main(src, dst):
     base = os.path.dirname(os.path.abspath(src))
     lines = open(src, encoding='utf-8').read().splitlines()
     doc = Document()
+    doc.core_properties.author = 'George Onea'
+    doc.core_properties.title = 'RSS Capstone Option 3: authenticated IoT telemetry'
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
     sec.left_margin = sec.right_margin = Cm(1.8)
